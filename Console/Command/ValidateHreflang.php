@@ -77,9 +77,10 @@ class ValidateHreflang extends Command
             }
 
             foreach ($codes as $code) {
-                if (!preg_match('/^[a-z]{2}(-[a-z]{2,4})?(-[a-z]{2})?$/', $code) && $code !== 'x-default') {
+                // ISO 639-1 language, optional ISO 15924 script, optional ISO 3166-1 alpha-2 region
+                if (!preg_match('/^[a-z]{2}(-[a-z]{4})?(-[a-z]{2})?$/i', $code) && $code !== 'x-default') {
                     $output->writeln(sprintf(
-                        '  <error>Invalid BCP 47 code: "%s"</error>',
+                        '  <error>Invalid hreflang code: "%s"</error>',
                         $code
                     ));
                     $hasError = true;
